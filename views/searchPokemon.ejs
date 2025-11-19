@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+        <html lang="en">
+            <head>
+                <meta charset="UTF-8">
+                <meta http-equiv="X-UA-Compatible" content="IE=edge">
+                <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bulma/0.9.3/css/bulma.min.css" />
+                <title>Assignment 3</title>
+            </head>
+            
+            <body class="has-text-centered">
+
+                <nav class="navbar is-dark" role="navigation" aria-label="main navigation">
+                        <div class="navbar-brand">
+                            <a class="navbar-item" href="/">
+                                <strong class="has-text-primary">Pokémon Database Home</strong>
+                            </a>
+                        </div>
+                </nav>
+
+                <div class="container is-max-desktop mt-5">
+                
+                    <div class="box mb-5">
+                        <form action="/searchPokemon" method="POST">
+                            <div class="field is-grouped is-grouped-centered">
+                                <div class="control is-expanded">
+                                    <input class="input is-medium" 
+                                        type="text" 
+                                        name="pokemonName" 
+                                        placeholder="Enter a Pokemon Name i.e. Ivysaur" 
+                                        required/>
+                                </div>
+                                <div class="control">
+                                    <button type="submit" class="button is-primary is-medium">Search the Pokedex</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <table class="table is-striped is-hoverable is-fullwidth is-bordered">
+                        <thead>
+                            <tr>
+                                <th class="has-text-left" style="width: 50%;">description</th>
+                                <th class="has-text-left" style="width: 50%;">base_total</th>
+                            </tr>
+                        </thead>
+                        <tbody class="has-text-left">
+                            <% for (let iCount = 0; iCount < pokemon.length; iCount++) { %>
+                                <tr>
+                                    <td><%= pokemon[iCount].description %></td>
+                                    <td><%= pokemon[iCount].base_total %></td>
+                                </tr>
+                                <% } %>
+                        </tbody>
+                    </table>
+                </div> </body>
+        </html>

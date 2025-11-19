@@ -1,0 +1,84 @@
+<div class="max-w-5xl mx-auto p-8 text-white">
+
+    <h1 class="text-4xl font-bold text-white mb-6">
+        Users List
+    </h1>
+
+    <a href="/addUser" class="inline-block bg-indigo-600 text-white px-4 py-2 rounded-lg text-base font-semibold hover:bg-indigo-700 transition duration-300 mb-6">
+        Add User
+    </a>
+
+    <% if (typeof error_message !== 'undefined' && error_message) { %>
+        <div class="bg-red-900 text-red-300 p-3 rounded-lg mb-4 text-center border border-red-700">
+            <%= error_message %>
+        </div>
+    <% } %>
+
+
+    <% if (users.length === 0) { %>
+        <div class="bg-gray-800 text-gray-300 p-3 rounded-lg mb-4 text-center border border-gray-700">
+            No users found in the database.
+        </div>
+    <% } else { %>
+        <div classclass="rounded-lg shadow-lg overflow-hidden">
+            <table class="w-full text-left bg-gray-800">
+                <thead class="bg-gray-900 text-gray-300 uppercase text-sm">
+                    <tr>
+                        <th class="px-6 py-3 font-bold">id</th>
+                        <th class="px-6 py-3 font-bold">username</th>
+                        <th class="px-6 py-3 font-bold">password</th>
+                        <th class="px-6 py-3 font-bold">role</th>
+                        <th></th>
+                        <th></th>
+                        </tr>
+                </thead>
+                
+                <tbody class="text-gray-200 divide-y divide-gray-700">
+                    <% for (let iCount = 0; iCount < users.length; iCount++) { %>
+                        <tr class="hover:bg-gray-700 transition duration-200">
+                            <td class="px-6 py-4"><%= users[iCount].id %></td>
+                            <td class="px-6 py-4"><%= users[iCount].username %></td>
+                            <td class="px-6 py-4"><%= users[iCount].password %></td>
+                            <td class="px-6 py-4"><%= users[iCount].role %></td>
+                            
+                            <td>
+                                <form action="/editUser/<%= users[iCount].id %>" method="get">
+                                    <input type="submit" name="Edit" value="Edit" />
+                                </form>
+                            </td>
+                            
+                            <!-- this makes the button only show up IF THEY HAVE THE CORRECT USER ROLE -->
+                            <% if (currentUserRole === 'M') { %>
+                                    <!-- this is how we get the delete button to show up for each table row also need to add delete route -->
+                                <td>
+                                    <form action="/deleteUser/<%= users[iCount].id %>" method="POST" onsubmit="return confirm('Are you sure you want to delete <%= users[iCount].username %>?');">
+                                        <button type="submit" class="bg-red-600 hover:bg-red-700 text-white text-xs font-semibold py-1 px-2 rounded-md transition duration-150">
+                                            Delete
+                                        </button>
+                                    </form>
+                                </td>
+
+                            <% } else { %>
+                                <span class="text-gray-500 text-xs"></span>
+                            <% } %>
+                        </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+    <% } %>
+    
+    <div class="mt-8 flex space-x-4">
+        <!-- right now i have it taking you to the root but it could go to any of your files -->
+        <a href="/" 
+            class="inline-block bg-indigo-600 text-white px-5 py-2 rounded-lg text-base font-semibold hover:bg-indigo-700 transition duration-300">
+            Back to Home
+        </a>
+        <a href="/logout" 
+        class="inline-block bg-gray-600 text-white px-5 py-2 rounded-lg text-base font-semibold hover:bg-gray-700 transition duration-300">
+            Logout
+        </a>
+
+    </div>
+
+</div>
