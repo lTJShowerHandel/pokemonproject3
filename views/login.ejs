@@ -1,36 +1,41 @@
+<div class="auth-container">
+    <h2 class="text-center mb-4">Admin Login</h2>
+    <p class="text-muted text-center mb-4">Access to testing and user administration routes.</p>
 
-<div class="flex flex-col items-center justify-center min-h-[60vh] p-8 bg-gray-900">
-    <div class="max-w-md w-full p-8 bg-gray-800 rounded-xl shadow-2xl border border-gray-700">
-        <h2 class="text-3xl font-bold text-white mb-6 text-center">Admin Login</h2>
-        <p class="text-gray-400 mb-6 text-center">Access to testing and user administration routes.</p>
-        
-        <% if (error_message && error_message.length > 0) { %>
-            <div class="bg-red-900 text-red-300 p-3 rounded-lg mb-4 text-center border border-red-700">
-                <%= error_message %>
-            </div>
-        <% } %>
+    <!-- Error message logic is already in layout.ejs, so we don't need it here! -->
 
-        <form action="/login" method="POST" class="space-y-4">
-            <div>
-                <label for="username" class="block text-sm font-medium text-gray-300">Username</label>
-                <input type="text" id="username" name="username" required autofocus
-                       class="mt-1 block w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white focus:ring-indigo-500 focus:border-indigo-500">
-            </div>
-
-            <div>
-                <label for="password" class="block text-sm font-medium text-gray-300">Password</label>
-                <input type="password" id="password" name="password" required
-                       class="mt-1 block w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white focus:ring-indigo-500 focus:border-indigo-500">
-            </div>
-
-            <button type="submit"
-                    class="w-full px-4 py-3 bg-indigo-600 text-white font-semibold rounded-lg shadow-md hover:bg-indigo-700 transition duration-300">
-                Log In
-            </button>
-        </form>
-        
-        <div class="mt-6 text-center text-sm">
-            <p class="text-gray-400">Not an admin? <a href="/" class="text-indigo-400 hover:underline">Return to Home</a></p>
+    <form action="/login" method="POST">
+        <div class="mb-3">
+            <label for="username" class="form-label">Username</label>
+            <input 
+                type="text" 
+                class="form-control" 
+                id="username" 
+                name="username" 
+                placeholder="Enter username"
+                required 
+                autofocus
+            >
         </div>
+
+        <div class="mb-4">
+            <label for="password" class="form-label">Password</label>
+            <input 
+                type="password" 
+                class="form-control" 
+                id="password" 
+                name="password" 
+                placeholder="Enter password"
+                required
+            >
+        </div>
+
+        <button type="submit" class="btn btn-teal">
+            Log In
+        </button>
+    </form>
+    
+    <div class="text-center mt-4">
+        <p class="small">Not an admin? <a href="/" class="text-decoration-none" style="color: #17a2b8;">Return to Home</a></p>
     </div>
 </div>

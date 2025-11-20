@@ -13,6 +13,7 @@ console.log("\nThe .env file has been injected into processes")
 const express = require('express');
 const session = require('express-session');
 
+
 const path = require('path');
 console.log('\nexpress required DONE')
 
@@ -23,6 +24,12 @@ console.log('\nport set to 3000 DONE')
 
 // this is where we tell the the server to look in the views sub folder for the ejs files
 app.set("view engine", "ejs");
+
+//this is to use expressLayouts also known as express-ejs-layouts YOU NEED THESE THREE LINES
+//also must go below the app.set('view engine.....) line of code
+const expressLayouts = require('express-ejs-layouts');
+app.use(expressLayouts);
+app.set('layout', 'layout');
 
 //package everything in the body attribute 
 app.use(express.urlencoded({extended: true}));
@@ -85,6 +92,12 @@ console.log('\nknex connected with pg admin DONE')
 
 // ################################# ROUTES BEGIN BELOW 
 
+//need the index get route
+app.get('/index', (req,res) => {
+  res.render('/index');
+});
+
+
 //the below code will show the whole table inside the index.ejs file and set that to the root of the site directory
 app.get("/", (req, res) => {
             knex.select().from("pokemon").orderBy("description").then(pokemon => {
@@ -96,11 +109,6 @@ app.get("/", (req, res) => {
     });
 });
 
-//gets the index page
-app.get('index', (req, res) => {
-  res.render('index');
-});
-
 // takes users to the login page if it's ever called
 app.get('/login', (req, res) => {
     res.render('login', { error_message: null });
@@ -110,6 +118,7 @@ app.get('/login', (req, res) => {
 app.post('/login', (req, res) => {
     let sName = req.body.username;
     let sPassword = req.body.password;
+    
 
     //now we check the database using select statements to see if the username and password exist
     knex.select('username', 'password', 'role').from('users').where('username', sName).andWhere('password', 
@@ -122,6 +131,7 @@ app.post('/login', (req, res) => {
             req.session.username = sName;
             //this is where we get the user role or security level
             req.session.role = users[0].role; 
+            currentUserRole = req.session.role;
             res.redirect('/displayUsers');
         } else {
             //no matching user found
@@ -171,23 +181,27 @@ app.post('/addUser', (req, res) => {
   }
   //don't forget to create the users table
   knex("users").insert(newUser).then(() => {
+    knex.select().from("pokemon").orderBy("description").then(pokemon => {
+      //make it so all the pokemon show up after we add a user
     res.render("index", {
-      pokemon: [],
+      pokemon: pokemon,
       isLoggedIn: req.session.isLoggedIn,
       username: req.session.username,
       success_message: "User added.",
       error_message: null
     });
-  }).catch(err => {
-    console.error("Add user form submission error:", err);
-    res.render("addUser", {
-      isLoggedIn: req.session.isLoggedIn,
-      username: req.session.username,
-      success_message: null,
-      error_message: "Failed to create user. Please try again."
+    }).catch(err => {
+      console.error("Add user form submission error:", err);
+      res.render("addUser", {
+        isLoggedIn: req.session.isLoggedIn,
+        username: req.session.username,
+        success_message: null,
+        error_message: "Failed to create user. Please try again."
+      });
     });
   });
 });
+
 
 app.get('/displayUsers', (req, res) => {
   if(req.session.isLoggedIn){
