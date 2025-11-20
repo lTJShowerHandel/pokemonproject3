@@ -254,6 +254,105 @@ app.post('/deleteUser/:id', (req,res) => {
 })
 
 
+//this is the edit user route
+// this lets you edit the user by bringing back up the form 
+app.get("/editUser/:id", (req, res) => {
+    const userId = req.params.id;
+    knex("users")
+        .where({ id: userId })
+        .first()
+        .then((user) => {
+            if (!user) {
+                return res.status(404).render("/displayUsers", {
+                    users: [],
+                    error_message: "User not found."
+                });
+            }
+            res.render("editUser", { user, error_message: "" });
+        })
+        .catch((err) => {
+            console.error("Error fetching user:", err.message);
+            res.status(500).render("/displayUsers", {
+                users: [],
+                error_message: "Unable to load user for editing."
+            });
+        });
+});
+
+//this actually saves the details of the form inputs
+app.post("/editUser/:id", (req, res) => {
+    const userId = req.params.id;
+    const { username, password, role } = req.body;
+    if (!username || !password) {
+        return knex("users")
+            .where({ id: userId })
+            .first()
+            .then((user) => {
+                if (!user) {
+                    return res.status(404).render("/displayUsers", {
+                        user: [],
+                        error_message: "User not found."
+                    });
+                }
+                res.status(400).render("editUser", {
+                    user,
+                    error_message: "Username and password are required."
+                });
+            })
+            .catch((err) => {
+                console.error("Error fetching user:", err.message);
+                res.status(500).render("/displayUsers", {
+                    users: [],
+                    error_message: "Unable to load user for editing."
+                });
+            });
+    }
+    const updatedUser = {
+        username,
+        password,
+        role
+    };
+    knex("users")
+        .where({ id: userId })
+        .update(updatedUser)
+        .then((rowsUpdated) => {
+            if (rowsUpdated === 0) {
+                return res.status(404).render("/displayUsers", {
+                    user: [],
+                    error_message: "User not found."
+                });
+            }
+            res.redirect("/displayUsers");
+        })
+        .catch((err) => {
+            console.error("Error updating user:", err.message);
+            knex("users")
+                .where({ id: userId })
+                .first()
+                .then((user) => {
+                    if (!user) {
+                        return res.status(404).render("/displayUsers", {
+                            user: [],
+                            error_message: "User not found."
+                        });
+                    }
+                    res.status(500).render("editUser", {
+                        user,
+                        error_message: "Unable to update user. Please try again."
+                    });
+                })
+                .catch((fetchErr) => {
+                    console.error("Error fetching user after update failure:", fetchErr.message);
+                    res.status(500).render("/displayUsers", {
+                        user: [],
+                        error_message: "Unable to update user."
+                    });
+                });
+        });
+});
+
+
+
 // Logout route
 app.get("/logout", (req, res) => {
     // Destroy the session object

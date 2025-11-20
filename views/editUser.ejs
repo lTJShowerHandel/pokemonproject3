@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Edit User</title>
+    </head>
+    <body>
+        <h1>Edit User</h1>
+        <% if (typeof error_message !== 'undefined' && error_message) { %>
+            <p style="color:red;"><%= error_message %></p>
+        <% } %>
+        <form action="/editUser/<%= user.id %>" method="post">
+            <label for="username">User Name: </label>
+            <input type="text" id="username" name="username" value="<%= user.username %>" required>
+            <br><br>
+            <label for="password">Password: </label>
+            <input type="text" id="password" name="password" value="<%= user.password %>" required>
+            <br><br>
+
+            
+                <div class="form-check">
+                <input 
+                    class="form-check-input" 
+                    type="radio" 
+                    name="role" 
+                    id="user" 
+                    value="U" 
+                    <%= user.role && user.role[0] === 'U' ? 'checked' : '' %> 
+                >
+                <label class="form-check-label" for="user">
+                    User
+                </label>
+            </div>
+            
+            <div class="form-check">
+                <input 
+                    class="form-check-input" 
+                    type="radio" 
+                    name="role" 
+                    id="manager" 
+                    value="M"
+                    <%= user.role && user.role[0] === 'M' ? 'checked' : '' %>
+                >
+                <label class="form-check-label" for="manager">
+                    Manager
+                </label>
+            </div>
+            
+
+            <input type="submit" value="Update User">
+        </form>
+        <br>
+        <a href="/displayUsers">Back to Uers</a>
+    </body>
+</html>
